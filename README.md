@@ -45,10 +45,49 @@ image. The hidden information can later be retrieved through the decoding proces
   2. Extracts the hidden information using LSB technique.
   3. Saves the extracted message into a text file.
 
-  ## How to Compile and Run
-  Compile the project using : make
-  Run the generated executable according to the options supported by the program.
-
+  ## How to Run
+### Prerequisites
+- GCC Compiler
+- Make utility
+- Linux/Ubuntu environment
+### Step 1: Compile the Project
+Open the terminal in the project directory and execute:
+```bash
+make
+```
+This compiles all C source files and generates the executable `out.exe`.
+### Step 2: Encoding
+To hide a secret text file inside a BMP image:
+```bash
+./out.exe -e beautiful.bmp secret.txt stego.bmp
+```
+**Arguments:**
+- `-e` : Encoding operation
+- `beautiful.bmp` : Original BMP image
+- `secret.txt` : Secret text file
+- `stego.bmp` : Output encoded BMP image
+### Step 3: Decoding
+To extract the hidden secret message:
+```bash
+./out.exe -d stego.bmp decoded.txt
+```
+**Arguments:**
+- `-d` : Decoding operation
+- `stego.bmp` : Encoded BMP image
+- `decoded.txt` : Output file containing the extracted message
+### Step 4: Verify the Output
+```bash
+cat decoded.txt
+```
+To verify that both files contain identical data:
+```bash
+diff secret.txt decoded.txt
+```
+### Step 5: Clean the Project
+To remove the generated object files and executable:
+```bash
+make clean
+```
   ## Applications
   - Data hiding
   - Information security
